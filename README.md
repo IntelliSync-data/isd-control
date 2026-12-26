@@ -19,7 +19,24 @@ Các phiên bản: [Releases](https://github.com/IntelliSync-data/isd-control/re
 
 **Windows:** chạy file `install.exe`. App chưa ký số nên Windows có thể cảnh báo, chọn cho chạy tiếp.
 
-**Mac:** mở file `.dmg`, kéo ISDControl vào Applications rồi mở. Nếu macOS chặn, vào **System Settings → Privacy & Security** để cho phép. Máy Mac muốn được điều khiển thì bấm **Configure** trong app và cấp các quyền được hỏi.
+**Mac:** mở file `.dmg`, kéo ISDControl vào Applications rồi mở. Lần đầu macOS thường sẽ chặn, làm theo phần dưới đây.
+
+### Mac không cho mở app
+
+App chưa ký số với Apple nên macOS báo **"ISDControl" Not Opened** (*chưa được mở*), kèm dòng *Apple could not verify…* (*Apple không thể xác minh…*). Mỗi máy thường chỉ phải làm một lần cho mỗi phiên bản:
+
+1. Ở thông báo đó, bấm **Done** (*Xong*). Đừng bấm **Move to Trash** (*Chuyển vào Thùng rác*), bấm là app bị xoá.
+2. Bấm biểu tượng Apple ở góc trên bên trái màn hình → **System Settings** → **Privacy & Security** (*Quyền riêng tư & Bảo mật*).
+3. Kéo xuống phần **Security**, tìm dòng nói ISDControl đã bị chặn, bấm **Open Anyway** (*Vẫn mở*).
+4. Nếu macOS hỏi lại thì xác nhận mở, rồi nhập mật khẩu đăng nhập của máy Mac.
+
+Không thấy nút **Open Anyway**? Nút này chỉ hiện khoảng một tiếng sau khi app bị chặn. Mở lại ISDControl cho nó báo chặn lần nữa rồi quay lại bước 2. Máy do công ty quản lý mà vẫn không có nút thì nhờ người quản trị máy.
+
+Chỉ làm vậy với file tải từ trang này. Xem thêm [hướng dẫn của Apple](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
+
+### Cho phép điều khiển máy Mac
+
+Máy Mac muốn được điều khiển thì bấm **Configure** trong app và cấp các quyền được hỏi. Sau khi cập nhật phiên bản mới, có thể phải cấp lại.
 
 ## Sử dụng
 
