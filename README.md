@@ -8,12 +8,12 @@
 
 | Máy | Link tải |
 |---|---|
-| **Windows** (64-bit), bản cài đặt | [ISDControl-1.5.5-windows-x64-install.exe](https://github.com/eronnguyentronghuan/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-windows-x64-install.exe) |
-| **Windows** (64-bit), chạy luôn không cần cài | [ISDControl-1.5.5-windows-x64-portable.exe](https://github.com/eronnguyentronghuan/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-windows-x64-portable.exe) |
-| **Mac chip Apple** (M1 trở lên) | [ISDControl-1.5.5-macos-apple-silicon.dmg](https://github.com/eronnguyentronghuan/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-macos-apple-silicon.dmg) |
-| **Mac chip Intel** | [ISDControl-1.5.5-macos-intel.dmg](https://github.com/eronnguyentronghuan/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-macos-intel.dmg) |
+| **Windows** (64-bit), bản cài đặt | [ISDControl-1.5.5-windows-x64-install.exe](https://github.com/IntelliSync-data/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-windows-x64-install.exe) |
+| **Windows** (64-bit), chạy luôn không cần cài | [ISDControl-1.5.5-windows-x64-portable.exe](https://github.com/IntelliSync-data/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-windows-x64-portable.exe) |
+| **Mac chip Apple** (M1 trở lên) | [ISDControl-1.5.5-macos-apple-silicon.dmg](https://github.com/IntelliSync-data/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-macos-apple-silicon.dmg) |
+| **Mac chip Intel** | [ISDControl-1.5.5-macos-intel.dmg](https://github.com/IntelliSync-data/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-macos-intel.dmg) |
 
-Các phiên bản: [Releases](https://github.com/eronnguyentronghuan/isd-control/releases).
+Các phiên bản: [Releases](https://github.com/IntelliSync-data/isd-control/releases).
 
 ## Cài đặt
 

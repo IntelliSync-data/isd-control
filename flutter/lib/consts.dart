@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 
 export 'common/widgets/keyboard_shortcuts/shortcut_constants.dart';
 
-const String kIsdSourceUrl = 'https://github.com/eronnguyentronghuan/isd-control';
+const String kIsdSourceUrl = 'https://github.com/IntelliSync-data/isd-control';
 const int kMaxVirtualDisplayCount = 4;
 const int kAllVirtualDisplay = -1;
 
