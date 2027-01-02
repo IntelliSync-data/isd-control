@@ -12,6 +12,7 @@
 | **Windows** (64-bit), chạy luôn không cần cài | [ISDControl-1.5.5-windows-x64-portable.exe](https://github.com/IntelliSync-data/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-windows-x64-portable.exe) |
 | **Mac chip Apple** (M1 trở lên) | [ISDControl-1.5.5-macos-apple-silicon.dmg](https://github.com/IntelliSync-data/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-macos-apple-silicon.dmg) |
 | **Mac chip Intel** | [ISDControl-1.5.5-macos-intel.dmg](https://github.com/IntelliSync-data/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-macos-intel.dmg) |
+| **Ubuntu** 22.04, 24.04 (chip Intel/AMD) | [ISDControl-1.5.5-ubuntu-x64.deb](https://github.com/IntelliSync-data/isd-control/releases/download/v1.5.5/ISDControl-1.5.5-ubuntu-x64.deb) |
 
 Các phiên bản: [Releases](https://github.com/IntelliSync-data/isd-control/releases).
 
@@ -38,6 +39,18 @@ Chỉ làm vậy với file tải từ trang này. Xem thêm [hướng dẫn c�
 
 Máy Mac muốn được điều khiển thì bấm **Configure** trong app và cấp các quyền được hỏi. Sau khi cập nhật phiên bản mới, có thể phải cấp lại.
 
+### Ubuntu
+
+Mở Terminal trong thư mục chứa file vừa tải (thường là Downloads) rồi chạy:
+
+```bash
+sudo apt install ./ISDControl-1.5.5-ubuntu-x64.deb
+```
+
+Cài xong, tìm **ISD Control** trong danh sách ứng dụng. Gỡ ra thì chạy `sudo apt remove isdcontrol`.
+
+Nếu máy Ubuntu dùng Wayland (mặc định ở các bản mới), khi có người điều khiển, máy có thể hỏi chia sẻ màn hình, người ngồi máy phải bấm đồng ý.
+
 ## Sử dụng
 
 1. Mở ISD Control trên cả hai máy, đợi góc dưới báo **Ready**.
@@ -50,7 +63,7 @@ Chỉ đưa ID và mật khẩu cho người mình tin. Muốn vào máy khi kh�
 
 Vào **Actions → Build ISD Control → Run workflow** để build thử, hoặc đẩy một tag `v*` để tạo bản phát hành.
 
-Khác với bản gốc: đổi tên và icon (file và service tên `ISDControl`), gắn sẵn server `control.eron.website` cùng khoá công khai, không tự cập nhật từ RustDesk, chỉ build Windows x64 và macOS.
+Khác với bản gốc: đổi tên và icon (file và service tên `ISDControl`), gắn sẵn server `control.eron.website` cùng khoá công khai, không tự cập nhật từ RustDesk, chỉ build Windows x64, macOS và Ubuntu x64.
 
 ## Giấy phép
 
