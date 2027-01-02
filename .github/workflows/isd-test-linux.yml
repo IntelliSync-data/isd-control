@@ -1,0 +1,73 @@
+name: Test the Ubuntu package
+
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run of "Build ISD Control" that holds the .deb
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  VERSION: "1.5.5"
+
+jobs:
+  install:
+    name: install on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist-ubuntu-x64
+          path: dist
+          run-id: ${{ inputs.run_id || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Install
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y "$PWD"/dist/*.deb
+          test "$(isdcontrol --version | tail -1)" = "$VERSION"
+          sleep 8
+          systemctl is-enabled isdcontrol
+          systemctl is-active isdcontrol
+          # plugins find their siblings through the executable's rpath, so point ldd at the same folder
+          LD_LIBRARY_PATH=/usr/share/isdcontrol/lib ldd /usr/share/isdcontrol/isdcontrol /usr/share/isdcontrol/lib/*.so > ldd.txt
+          if grep 'not found' ldd.txt; then exit 1; fi
+      - name: Open the window
+        run: |
+          sudo apt-get install -y xvfb dbus-x11 imagemagick libgl1-mesa-dri x11-utils openbox desktop-file-utils
+          desktop-file-validate /usr/share/applications/isdcontrol*.desktop || true
+          cat > run.sh <<'EOF'
+          openbox & sleep 2
+          isdcontrol > app.log 2>&1 &
+          sleep 25
+          xwininfo -root -tree > windows.txt
+          import -window root screen.png
+          pgrep -af isdcontrol > ps.txt
+          EOF
+          xvfb-run -a -s "-screen 0 1100x750x24" dbus-run-session -- bash run.sh || true
+          cat windows.txt ps.txt app.log
+          ls -la ~/.config/isdcontrol
+          grep -q 'ISD Control' windows.txt
+          grep -q isdcontrol ps.txt
+      - name: Remove
+        run: |
+          sudo apt-get remove -y isdcontrol
+          test ! -e /usr/bin/isdcontrol
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: test-${{ matrix.os }}
+          path: |
+            *.png
+            *.txt
+            *.log
